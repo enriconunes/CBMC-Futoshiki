@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  cbmc:
+    container_name: cbmc
+    image: ubuntu:24.04
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: bash -c "apt update && apt install -y cbmc && cbmc --version && tail -f /dev/null"
+    tty: true
